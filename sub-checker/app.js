@@ -51,9 +51,11 @@ const I18N = {
     nav_section_system: 'System',
     nav_overview: 'Overview',
     nav_subscriptions: 'Subscriptions',
+    nav_subscriptions_short: 'Subs',
     nav_servers: 'Server Explorer',
-    nav_dns: 'DNS Tools',
-    nav_deleted: 'Deleted Links',
+    nav_servers_short: 'Servers',
+    nav_dns: 'DNS',
+    nav_deleted: 'Deleted',
     nav_activity: 'Activity',
     nav_settings: 'Settings',
 
@@ -283,9 +285,11 @@ const I18N = {
     nav_section_system: 'سیستم',
     nav_overview: 'نمای کلی',
     nav_subscriptions: 'سابسکریپشن‌ها',
+    nav_subscriptions_short: 'ساب‌ها',
     nav_servers: 'کاوشگر سرورها',
-    nav_dns: 'ابزار DNS',
-    nav_deleted: 'لینک‌های حذف‌شده',
+    nav_servers_short: 'سرورها',
+    nav_dns: 'DNS',
+    nav_deleted: 'حذف‌شده',
     nav_activity: 'فعالیت',
     nav_settings: 'تنظیمات',
 
@@ -762,14 +766,15 @@ function resolveTheme(mode) {
 }
 
 function applyTheme() {
-  const effective = resolveTheme(themeMode);
-  if (effective === 'dark') {
-    document.documentElement.dataset.theme = 'dark';
-  } else if (effective === 'light') {
-    document.documentElement.dataset.theme = 'light';
-  } else {
+  // When mode is 'system', REMOVE data-theme so the prefers-color-scheme
+  // media query in styles.css takes over. When mode is 'dark' or 'light',
+  // set data-theme explicitly to override the media query.
+  if (themeMode === 'system') {
     delete document.documentElement.dataset.theme;
+  } else {
+    document.documentElement.dataset.theme = themeMode;
   }
+  const effective = resolveTheme(themeMode);
   // Update toggle button icon
   $('themeIcon').innerHTML = effective === 'dark' ? IC.sun : IC.moon;
   // Update settings chips
@@ -837,22 +842,26 @@ function setLang(l) {
 }
 
 /* ==========================================================================
-   11. Sidebar & Navigation
+   11. Navigation (top-nav on desktop + bottom-tab on mobile)
    ========================================================================== */
 
 function showView(name) {
   currentView = name;
+  // Hide all views, show the requested one
   $$('.view').forEach(v => {
     v.dataset.active = (v.dataset.view === name) ? 'true' : 'false';
   });
-  $$('.nav-item[data-nav]').forEach(n => {
+  // Sync desktop top-nav items
+  $$('.app-header__nav-item[data-nav]').forEach(n => {
     n.dataset.active = (n.dataset.nav === name) ? 'true' : 'false';
   });
-  // Close mobile sidebar
-  $('appShell').dataset.sidebar = '';
-  // Re-paint subscription list when returning to it
-  if (name === 'subscriptions' && !$('subsDetailMode').hidden) {
-    // In detail mode — do nothing
+  // Sync mobile bottom-nav items
+  $$('.bottom-nav__item[data-nav]').forEach(n => {
+    n.dataset.active = (n.dataset.nav === name) ? 'true' : 'false';
+  });
+  // Per-view refresh
+  if (name === 'subscriptions' && $('subsListMode').hidden) {
+    // detail mode — do nothing
   } else if (name === 'subscriptions') {
     paintSched();
   } else if (name === 'overview') {
@@ -866,34 +875,18 @@ function showView(name) {
   }
 }
 
-function initSidebar() {
-  // Nav clicks
-  $$('.nav-item[data-nav]').forEach(n => {
-    n.addEventListener('click', () => showView(n.dataset.nav));
+function initNavigation() {
+  // Click handler — works for both top-nav and bottom-nav items
+  // (use event delegation on document, filter by [data-nav])
+  document.addEventListener('click', e => {
+    const n = e.target.closest('[data-nav]');
+    if (!n) return;
+    showView(n.dataset.nav);
   });
-
-  // Mobile sidebar toggle
-  $('sidebarToggle').addEventListener('click', () => {
-    const shell = $('appShell');
-    shell.dataset.sidebar = shell.dataset.sidebar === 'open' ? '' : 'open';
-  });
-  $('sidebarBackdrop').addEventListener('click', () => {
-    $('appShell').dataset.sidebar = '';
-  });
-
-  // Desktop sidebar collapse
-  $('sidebarCollapse').addEventListener('click', () => {
-    const shell = $('appShell');
-    const isCollapsed = shell.dataset.sidebar === 'collapsed';
-    shell.dataset.sidebar = isCollapsed ? '' : 'collapsed';
-    ls.set('nx_sidebarCollapsed', !isCollapsed);
-  });
-
-  // Restore collapsed state
-  if (ls.get('nx_sidebarCollapsed', false)) {
-    $('appShell').dataset.sidebar = 'collapsed';
-  }
 }
+
+/* Keep for backward compat — no-op now since we removed the sidebar */
+const initSidebar = initNavigation;
 
 /* ==========================================================================
    12. Subscription loader / parser (preserved from original)
@@ -1106,9 +1099,11 @@ function render() {
   // Progress bar
   $('prog').style.width = (n ? done / n * 100 : 0) + '%';
 
-  // Sidebar badges
-  $('badgeSubs').textContent = nf(n);
-  $('badgeDeleted').textContent = nf(removed.size);
+  // Sidebar badges (top-nav + bottom-nav)
+  const setBadge = (id, val) => { const el = $(id); if (el) el.textContent = val; };
+  setBadge('badgeSubsTop', nf(n));
+  setBadge('badgeSubsBottom', nf(n));
+  setBadge('badgeDeletedTop', nf(removed.size));
 
   // List height + empty state
   computeVis();
@@ -1505,8 +1500,9 @@ function remRender() {
   $('rdDl2').innerHTML     = IC.dl + `<span>${tr('rd_dl')}</span>`;
   $('rdEdit2').innerHTML   = IC.open + `<span>${tr('rd_edit')}</span>`;
 
-  // Sidebar badge
-  $('badgeDeleted').textContent = nf(removed.size);
+  // Badges
+  const setBadge = (id, val) => { const el = $(id); if (el) el.textContent = val; };
+  setBadge('badgeDeletedTop', nf(removed.size));
 }
 
 function initDeletedEvents() {
@@ -1693,7 +1689,7 @@ async function renderServerView() {
   }
 
   // Sidebar badge
-  $('badgeServers').textContent = nf(allRows.length);
+  const sb = $('badgeServersTop'); if (sb) sb.textContent = nf(allRows.length);
 }
 
 function initServerViewEvents() {
@@ -1961,7 +1957,6 @@ function initRoutingEvents() {
 
 function bootstrap() {
   // Place icons in static slots
-  $('sidebarLogo').innerHTML  = IC.logo;
   $('headerLogo').innerHTML   = IC.logo;
 
   // Init worker (separate file)
@@ -1971,7 +1966,7 @@ function bootstrap() {
   }
 
   // Init all event listeners
-  initSidebar();
+  initNavigation();
   initHeaderEvents();
   initListEvents();
   initDetailEvents();
