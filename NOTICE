@@ -1,0 +1,98 @@
+NexusSub — V2Ray Subscription Checker
+======================================
+
+Copyright 2026 aliem (https://github.com/iualiem061)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+
+DERIVATIVE WORK NOTICE
+======================
+
+This project is a derivative of `mehdirzfx/v2ray-sub` (Apache 2.0)
+available at https://github.com/mehdirzfx/v2ray-sub
+
+The following files contain significant modifications by aliem
+(2026-11-22) on top of the original Apache-2.0 licensed work:
+
+  - sub-checker/index.html        — complete UI/UX redesign ("NEXUS
+                                    NETWORK CONTROL" design system),
+                                    new dashboard layout with sidebar
+                                    navigation, tri-state theme switcher
+                                    (Dark/Light/System), and removal of
+                                    upstream author branding from the
+                                    visible UI.
+  - sub-checker/styles.css        — new file, full design-system
+                                    stylesheet.
+  - sub-checker/worker.js         — new file, factored out of the
+                                    inline <script> in the original
+                                    index.html; logic preserved.
+  - sub-checker/app.js            — new file, factored out of the
+                                    inline <script> in the original
+                                    index.html; logic preserved plus
+                                    new dashboard/sidebar/views layer.
+  - README.md                     — documentation header rewritten for
+                                    the new repo (iualiem061/v2ray-sub);
+                                    badge URLs repointed to the new
+                                    repository. The 1,122 subscription
+                                    links aggregated from 112 source
+                                    GitHub repositories are preserved
+                                    verbatim with full attribution;
+                                    see the "Sources and Credits"
+                                    section of README.md.
+  - .github/sub-health.json       — unchanged (empty state `{}`).
+
+The original `sub-checker/index.html` (Apache 2.0, by Mehdi Rezaei Far)
+is preserved as `sub-checker/index.legacy.html` for reference.
+
+The original `scripts/clean_readme.py` (Apache 2.0, by Mehdi Rezaei Far)
+is preserved unchanged — it is invoked by the unchanged GitHub Actions
+workflow at `.github/workflows/clean-subs.yml`.
+
+
+THIRD-PARTY DESIGN INSPIRATION
+==============================
+
+The visual design of NexusSub takes inspiration from the following
+open-source projects. NO source code was copied from any of them; all
+UI is reimplemented from scratch in vanilla HTML/CSS/JavaScript under
+the Apache 2.0 license of this repository.
+
+  1. NOC Dashboard  —  MIT License
+     https://github.com/pateldeep3385/noc-dashboard
+     Inspiration: KPI card hierarchy, status matrix visual language,
+     dashboard information density.
+
+  2. Multidash (Dashral)  —  MIT License
+     https://github.com/hasralgana/multidash
+     Inspiration: design-token organisation, tri-state theme system
+     (Dark / Light / System), accessible component contracts.
+
+  3. PasarGuard  —  AGPL-3.0 License  (inspiration ONLY; NO code used)
+     https://github.com/PasarGuard/panel
+     Inspiration: sidebar pattern, settings layout, table conventions.
+     Note: AGPL-3.0 is a strong copyleft license incompatible with
+     this project's Apache 2.0 license. No source code from PasarGuard
+     has been copied into this repository. The structural inspiration
+     is reimplemented from scratch under Apache 2.0.
+
+
+SUBSCRIPTION SOURCE REPOSITORIES
+================================
+
+The 1,222 subscription links contained in README.md are aggregated from
+112 open-source GitHub repositories. Each source repository retains its
+own license and copyright. The full list of source repositories with
+direct attribution is maintained in the "Sources and Credits" section
+of README.md. This derivative does not claim ownership of any of those
+source links; it only re-hosts them in a cleaned and updated list.

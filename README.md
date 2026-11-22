@@ -1,17 +1,37 @@
-# Free V2Ray Subscription Links: VLESS, VMess, Trojan, Shadowsocks, Hysteria2 and Clash
+# NexusSub — Free V2Ray Subscription Links (VLESS, VMess, Trojan, Shadowsocks, Hysteria2, Clash)
 
-[![GitHub stars](https://img.shields.io/github/stars/mehdirzfx/v2ray-sub?style=flat-square)](https://github.com/mehdirzfx/v2ray-sub/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/mehdirzfx/v2ray-sub?style=flat-square)](https://github.com/mehdirzfx/v2ray-sub/forks)
-[![Last commit](https://img.shields.io/github/last-commit/mehdirzfx/v2ray-sub?style=flat-square)](https://github.com/mehdirzfx/v2ray-sub/commits/main)
-[![License](https://img.shields.io/github/license/mehdirzfx/v2ray-sub?style=flat-square)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/iualiem061/v2ray-sub?style=flat-square)](https://github.com/iualiem061/v2ray-sub/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/iualiem061/v2ray-sub?style=flat-square)](https://github.com/iualiem061/v2ray-sub/forks)
+[![Last commit](https://img.shields.io/github/last-commit/iualiem061/v2ray-sub?style=flat-square)](https://github.com/iualiem061/v2ray-sub/commits/main)
+[![License](https://img.shields.io/github/license/iualiem061/v2ray-sub?style=flat-square)](LICENSE)
 
 A curated collection of **1122 free public V2Ray / Xray / sing-box subscription links** aggregated from **112 open-source GitHub repositories**. Every link was checked for availability when this list was updated (the URL responds and returns configs), and each source is credited by its GitHub username directly in the link.
+
+This repository also ships **NexusSub** — an independent, browser-based V2Ray subscription checker (in [`sub-checker/`](sub-checker/)) that fetches this README, parses every subscription link, validates the configs, and shows which links are alive, dead, or unreadable. It is a UI/UX redesign of the upstream `mehdirzfx/v2ray-sub` checker under the same Apache 2.0 license. See [`NOTICE`](NOTICE) for the full derivative-work attribution.
 
 Paste a subscription link into your client and import many **VLESS, VMess, Trojan, Shadowsocks, Hysteria2 and TUIC** configs at once. Works with v2rayNG, Hiddify, Husi, NekoBox, Streisand, V2Box, v2rayN, NekoRay, Clash Verge and more.
 
 **Last update on: 2026/11/21**
 
 > Note: This list is a compilation of other repositories. All developers' rights are preserved, and the links are fully specified with the original username in the URL.
+
+## Live demo
+
+The NexusSub web checker is served via GitHub Pages at:
+
+**https://iualiem061.github.io/v2ray-sub/sub-checker/**
+
+Features:
+
+- Sidebar dashboard with Overview, Subscriptions, Server Explorer, DNS Tools, Deleted Links, Activity, Settings.
+- Tri-state theme switcher (Dark / Light / System) with `prefers-color-scheme` support.
+- Persian (RTL, Vazirmatn font) and English (LTR) UIs — toggle without page reload.
+- Virtualized subscription list (1,122 rows render smoothly).
+- Per-subscription detail view with hash-routing deep links.
+- Aggregated Server Explorer across all parsed configs.
+- Manual DNS lookup via Cloudflare DoH (A + AAAA records).
+- Reachability probe (HTTP `mode:'no-cors'`) — labelled honestly as "HTTP reachability", not "TCP/TLS ping".
+- All subscription-link credits to the 112 source repositories are preserved verbatim (see "Sources and Credits" below).
 
 ## Table of Contents
 
