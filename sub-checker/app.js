@@ -842,7 +842,7 @@ function setLang(l) {
 }
 
 /* ==========================================================================
-   11. Navigation (top-nav on desktop + bottom-tab on mobile)
+   11. Navigation — Vertical Side Dock + animation systems
    ========================================================================== */
 
 function showView(name) {
@@ -851,21 +851,18 @@ function showView(name) {
   $$('.view').forEach(v => {
     v.dataset.active = (v.dataset.view === name) ? 'true' : 'false';
   });
-  // Sync desktop top-nav items
-  $$('.app-header__nav-item[data-nav]').forEach(n => {
+  // Sync dock items
+  $$('.side-dock__item[data-nav]').forEach(n => {
     n.dataset.active = (n.dataset.nav === name) ? 'true' : 'false';
   });
-  // Sync mobile bottom-nav items
-  $$('.bottom-nav__item[data-nav]').forEach(n => {
-    n.dataset.active = (n.dataset.nav === name) ? 'true' : 'false';
-  });
+  updateDockIndicator();
   // Per-view refresh
   if (name === 'subscriptions' && $('subsListMode').hidden) {
     // detail mode — do nothing
   } else if (name === 'subscriptions') {
     paintSched();
   } else if (name === 'overview') {
-    renderOverview();
+    renderOverview(true);
   } else if (name === 'servers') {
     renderServerView();
   } else if (name === 'deleted') {
@@ -875,18 +872,81 @@ function showView(name) {
   }
 }
 
+/* Animated indicator that glides between dock items */
+function updateDockIndicator() {
+  const dock = $('sideDock');
+  if (!dock) return;
+  const active = dock.querySelector('.side-dock__item[data-active="true"]');
+  const indicator = $('dockIndicator');
+  if (!active || !indicator) return;
+  indicator.style.transform = `translateY(${active.offsetTop}px)`;
+  indicator.style.height = active.offsetHeight + 'px';
+}
+
 function initNavigation() {
-  // Click handler — works for both top-nav and bottom-nav items
-  // (use event delegation on document, filter by [data-nav])
+  // Event delegation for all dock items
   document.addEventListener('click', e => {
     const n = e.target.closest('[data-nav]');
     if (!n) return;
     showView(n.dataset.nav);
   });
+  // Position indicator after fonts/layout settle
+  requestAnimationFrame(() => setTimeout(updateDockIndicator, 60));
+  addEventListener('resize', () => requestAnimationFrame(updateDockIndicator));
 }
 
-/* Keep for backward compat — no-op now since we removed the sidebar */
-const initSidebar = initNavigation;
+/* ==========================================================================
+   11b. Animation systems: ripple + count-up + badge pop
+   ========================================================================== */
+
+/* Material-style ripple on all buttons / chips / dock items */
+function initRipple() {
+  document.addEventListener('pointerdown', e => {
+    const btn = e.target.closest('.btn, .chip, .side-dock__item, .menu-item, .switch');
+    if (!btn || btn.disabled) return;
+    const rect = btn.getBoundingClientRect();
+    const ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    const size = Math.max(rect.width, rect.height) * 2.2;
+    ripple.style.width = ripple.style.height = size + 'px';
+    ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+    ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+    btn.appendChild(ripple);
+    ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+    // Safety cleanup
+    setTimeout(() => ripple.isConnected && ripple.remove(), 800);
+  }, { passive: true });
+}
+
+/* Ease-out-cubic count-up for numeric values */
+function animateValue(el, from, to, duration = 700) {
+  if (from === to || !el) { if (el) el.textContent = nf(to); return; }
+  const t0 = performance.now();
+  const step = now => {
+    if (!el.isConnected) return;
+    const p = Math.min((now - t0) / duration, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = nf(Math.round(from + (to - from) * eased));
+    if (p < 1) requestAnimationFrame(step);
+    else el.textContent = nf(to);
+  };
+  requestAnimationFrame(step);
+}
+
+/* Badge pop animation when value changes */
+const badgePrev = new Map();
+function setBadgePop(id, value) {
+  const el = $(id);
+  if (!el) return;
+  const prev = badgePrev.get(id);
+  if (prev !== undefined && prev !== value) {
+    el.classList.remove('b-pop');
+    void el.offsetWidth; // restart animation
+    el.classList.add('b-pop');
+  }
+  badgePrev.set(id, value);
+  el.textContent = nf(value);
+}
 
 /* ==========================================================================
    12. Subscription loader / parser (preserved from original)
@@ -954,6 +1014,7 @@ async function runAll() {
   if (running) { stopReq = true; return; }
   running = true;
   stopReq = false;
+  $('prog').classList.add('is-active');
   items.forEach(i => {
     i.status = 'pending';
     i.note = '';
@@ -966,6 +1027,7 @@ async function runAll() {
   await pool(items, CONC, checkItem, () => stopReq);
   running = false;
   stopReq = false;
+  $('prog').classList.remove('is-active');
   sched();
   const p = items.filter(i => PROBLEM.has(i.status)).length;
   const ok = items.filter(i => GOOD.has(i.status)).length;
@@ -1099,11 +1161,9 @@ function render() {
   // Progress bar
   $('prog').style.width = (n ? done / n * 100 : 0) + '%';
 
-  // Sidebar badges (top-nav + bottom-nav)
-  const setBadge = (id, val) => { const el = $(id); if (el) el.textContent = val; };
-  setBadge('badgeSubsTop', nf(n));
-  setBadge('badgeSubsBottom', nf(n));
-  setBadge('badgeDeletedTop', nf(removed.size));
+  // Dock badges (with pop animation on change)
+  setBadgePop('badgeSubs', n);
+  setBadgePop('badgeDeleted', removed.size);
 
   // List height + empty state
   computeVis();
@@ -1501,8 +1561,7 @@ function remRender() {
   $('rdEdit2').innerHTML   = IC.open + `<span>${tr('rd_edit')}</span>`;
 
   // Badges
-  const setBadge = (id, val) => { const el = $(id); if (el) el.textContent = val; };
-  setBadge('badgeDeletedTop', nf(removed.size));
+  setBadgePop('badgeDeleted', removed.size);
 }
 
 function initDeletedEvents() {
@@ -1557,10 +1616,12 @@ function initDeletedEvents() {
 }
 
 /* ==========================================================================
-   17. Overview dashboard (real data from items[])
+   17. Overview dashboard (real data + count-up animations)
    ========================================================================== */
 
-function renderOverview() {
+const ovPrev = { total: 0, alive: 0, dead: 0, opaque: 0, configs: 0 };
+
+function renderOverview(animate = false) {
   const n = items.length;
   const S = {};
   let tc = 0, vc = 0;
@@ -1572,20 +1633,34 @@ function renderOverview() {
   const c = s => S[s] || 0;
   const prob = c('dead') + c('empty') + c('invalid');
 
-  $('overviewStats').innerHTML = [
-    { tone: '',        icon: IC.list,   v: nf(n),     l: tr('ov_total'),     m: '' },
-    { tone: 'success', icon: IC.okc,    v: nf(c('alive')), l: tr('ov_alive'), m: '' },
-    { tone: 'danger',  icon: IC.xc,     v: nf(prob),  l: tr('ov_dead'),      m: '' },
-    { tone: 'neutral', icon: IC.eyeoff, v: nf(c('opaque')), l: tr('ov_unknown'), m: '' },
-    { tone: 'success', icon: IC.tick,   v: nf(vc),    l: tr('ov_configs'),   m: `<i>${IC.list}</i> ${nf(tc)} ${tr('ov_total_cfg')}` }
-  ].map(s => `<div class="stat-card" data-tone="${s.tone}">
+  const stats = [
+    { key: 'total',   tone: '',        icon: IC.list,   v: n,           l: tr('ov_total'),   m: '' },
+    { key: 'alive',   tone: 'success', icon: IC.okc,    v: c('alive'),  l: tr('ov_alive'),   m: '' },
+    { key: 'dead',    tone: 'danger',  icon: IC.xc,     v: prob,        l: tr('ov_dead'),    m: '' },
+    { key: 'opaque',  tone: 'neutral', icon: IC.eyeoff, v: c('opaque'), l: tr('ov_unknown'), m: '' },
+    { key: 'configs', tone: 'success', icon: IC.tick,   v: vc,          l: tr('ov_configs'), m: `<i>${IC.list}</i> ${nf(tc)} ${tr('ov_total_cfg')}` }
+  ];
+
+  $('overviewStats').innerHTML = stats.map((s, idx) => `<div class="stat-card" data-tone="${s.tone}">
     <div class="stat-card__icon">${s.icon}</div>
     <div class="stat-card__body">
       <div class="stat-card__label">${s.l}</div>
-      <div class="stat-card__value">${s.v}</div>
+      <div class="stat-card__value" id="ovv-${s.key}">${nf(s.v)}</div>
       <div class="stat-card__meta">${s.m}</div>
     </div>
   </div>`).join('');
+
+  // Count-up animation (from previous value to new value)
+  for (const s of stats) {
+    const el = $('ovv-' + s.key);
+    if (!el) continue;
+    if (animate || ovPrev[s.key] !== s.v) {
+      animateValue(el, ovPrev[s.key], s.v, 750);
+    } else {
+      el.textContent = nf(s.v);
+    }
+    ovPrev[s.key] = s.v;
+  }
 
   // Distribution chips
   $('overviewChips').innerHTML = STATUS_KEYS.map(k => {
@@ -1688,8 +1763,8 @@ async function renderServerView() {
     [...protoSelect.options].forEach(o => o.selected = (o.value === curProto));
   }
 
-  // Sidebar badge
-  const sb = $('badgeServersTop'); if (sb) sb.textContent = nf(allRows.length);
+  // Dock badge
+  setBadgePop('badgeServers', allRows.length);
 }
 
 function initServerViewEvents() {
@@ -1739,7 +1814,7 @@ async function resolveDnsManual(host) {
     }
 
     result.innerHTML = `
-      <div style="display: grid; grid-template-columns: 1fr; gap: var(--space-2);">
+      <div class="dns-result-appear" style="display: grid; grid-template-columns: 1fr; gap: var(--space-2);">
         ${aRecords.length ? `<div class="card" style="background: var(--success-subtle); border-color: var(--success-border);">
           <div class="card-body">
             <div style="font-size: var(--text-xs); color: var(--success-text); font-weight: 600; margin-bottom: var(--space-1);">${tr('dns_a_record')}</div>
@@ -1797,7 +1872,7 @@ function renderActivity() {
     activityLog.map(e => {
       const dt = new Date(e.ts);
       const time = dt.toLocaleTimeString(lang === 'fa' ? 'fa-IR' : 'en-US');
-      return `<div style="display: flex; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); background: var(--bg-input);">
+      return `<div class="activity-entry" style="display: flex; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); background: var(--bg-input);">
         <span class="mono" style="color: var(--text-tertiary); font-size: var(--text-xs); flex: none;">${time}</span>
         <span style="font-size: var(--text-sm); color: var(--text-secondary);">${esc(e.text)}</span>
       </div>`;
@@ -1967,6 +2042,7 @@ function bootstrap() {
 
   // Init all event listeners
   initNavigation();
+  initRipple();
   initHeaderEvents();
   initListEvents();
   initDetailEvents();

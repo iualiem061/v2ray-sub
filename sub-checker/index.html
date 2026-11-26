@@ -16,7 +16,6 @@
 <link rel="canonical" href="https://iualiem061.github.io/v2ray-sub/sub-checker/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M16 33l10 10 22-23' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 
-<!-- OpenGraph / Twitter -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NexusSub">
 <meta property="og:title" content="NexusSub — V2Ray Subscription Checker">
@@ -30,17 +29,13 @@
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"NexusSub","alternateName":["NexusSub","Sub Checker"],"url":"https://iualiem061.github.io/v2ray-sub/sub-checker/","description":"Independent V2Ray subscription link checker.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":["en","fa"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"aliem","url":"https://github.com/iualiem061"},"keywords":"v2ray subscription checker, sub link tester, vless, vmess, trojan, shadowsocks, hysteria2, clash"}</script>
 
-<!-- Prevent theme flash BEFORE styles.css loads -->
+<!-- Prevent theme/lang flash BEFORE styles.css loads -->
 <script>
 (function(){
   try {
     var t = localStorage.getItem('nx_theme');
     if (t === 'dark' || t === 'light') {
-      // Explicit user choice — set data-theme to override media query
       document.documentElement.dataset.theme = t;
-    } else {
-      // 'system' or unset — let prefers-color-scheme media query handle it
-      // (do NOT set data-theme so the @media block in styles.css applies)
     }
     var l = localStorage.getItem('nx_lang') || 'fa';
     if (l !== 'fa' && l !== 'en') l = 'fa';
@@ -79,37 +74,6 @@
       <span class="app-header__brand-text">NexusSub</span>
     </div>
 
-    <!-- Desktop horizontal pill-nav (visible ≥1024px) -->
-    <nav class="app-header__nav" id="topNav" aria-label="Main navigation">
-      <button class="app-header__nav-item" data-nav="overview" data-active="true">
-        <svg class="app-header__nav-item__icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2" fill="currentColor" stroke="none"/><rect x="14" y="3" width="7" height="7" rx="2" fill="currentColor" stroke="none"/><rect x="3" y="14" width="7" height="7" rx="2" fill="currentColor" stroke="none"/><rect x="14" y="14" width="7" height="7" rx="2" fill="currentColor" stroke="none"/></svg>
-        <span data-i18n="nav_overview">Overview</span>
-      </button>
-      <button class="app-header__nav-item" data-nav="subscriptions">
-        <svg class="app-header__nav-item__icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="6" cy="6" r="1" fill="currentColor"/><circle cx="6" cy="12" r="1" fill="currentColor"/><circle cx="6" cy="18" r="1" fill="currentColor"/></svg>
-        <span data-i18n="nav_subscriptions">Subscriptions</span>
-        <span class="nav-item__badge" id="badgeSubsTop">0</span>
-      </button>
-      <button class="app-header__nav-item" data-nav="servers">
-        <svg class="app-header__nav-item__icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2" fill="currentColor" stroke="none" opacity="0.9"/><rect x="3" y="14" width="18" height="6" rx="2" fill="currentColor" stroke="none" opacity="0.6"/><circle cx="7" cy="7" r="1" fill="#fff"/><circle cx="7" cy="17" r="1" fill="#fff"/></svg>
-        <span data-i18n="nav_servers">Servers</span>
-        <span class="nav-item__badge" id="badgeServersTop">0</span>
-      </button>
-      <button class="app-header__nav-item" data-nav="dns">
-        <svg class="app-header__nav-item__icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" stroke="none" opacity="0.2"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-        <span data-i18n="nav_dns">DNS</span>
-      </button>
-      <button class="app-header__nav-item" data-nav="deleted">
-        <svg class="app-header__nav-item__icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="2" fill="currentColor" stroke="none"/><path d="M4 9v9a2 2 0 002 2h12a2 2 0 002-2V9M10 13v4M14 13v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <span data-i18n="nav_deleted">Deleted</span>
-        <span class="nav-item__badge" id="badgeDeletedTop">0</span>
-      </button>
-      <button class="app-header__nav-item" data-nav="settings">
-        <svg class="app-header__nav-item__icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <span data-i18n="nav_settings">Settings</span>
-      </button>
-    </nav>
-
     <div class="app-header__spacer"></div>
 
     <div class="app-header__actions">
@@ -125,6 +89,65 @@
       </button>
     </div>
   </header>
+
+  <!-- ============= Vertical Side Dock (navigation) ============= -->
+  <nav class="side-dock" id="sideDock" aria-label="Main navigation">
+    <span class="side-dock__indicator" id="dockIndicator" aria-hidden="true"></span>
+
+    <button class="side-dock__item" data-nav="overview" data-active="true">
+      <span class="side-dock__icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2" fill="currentColor" stroke="none"/><rect x="14" y="3" width="7" height="7" rx="2" fill="currentColor" stroke="none"/><rect x="3" y="14" width="7" height="7" rx="2" fill="currentColor" stroke="none"/><rect x="14" y="14" width="7" height="7" rx="2" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span class="side-dock__label" data-i18n="nav_overview">Overview</span>
+    </button>
+
+    <button class="side-dock__item" data-nav="subscriptions">
+      <span class="side-dock__icon">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="6" cy="6" r="1" fill="currentColor"/><circle cx="6" cy="12" r="1" fill="currentColor"/><circle cx="6" cy="18" r="1" fill="currentColor"/></svg>
+      </span>
+      <span class="side-dock__label" data-i18n="nav_subscriptions">Subscriptions</span>
+      <span class="side-dock__badge" id="badgeSubs">0</span>
+    </button>
+
+    <button class="side-dock__item" data-nav="servers">
+      <span class="side-dock__icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2" fill="currentColor" stroke="none" opacity="0.9"/><rect x="3" y="14" width="18" height="6" rx="2" fill="currentColor" stroke="none" opacity="0.6"/><circle cx="7" cy="7" r="1" fill="#fff"/><circle cx="7" cy="17" r="1" fill="#fff"/></svg>
+      </span>
+      <span class="side-dock__label" data-i18n="nav_servers">Servers</span>
+      <span class="side-dock__badge" id="badgeServers">0</span>
+    </button>
+
+    <button class="side-dock__item" data-nav="dns">
+      <span class="side-dock__icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" stroke="none" opacity="0.2"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      </span>
+      <span class="side-dock__label" data-i18n="nav_dns">DNS</span>
+    </button>
+
+    <button class="side-dock__item" data-nav="deleted">
+      <span class="side-dock__icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="2" fill="currentColor" stroke="none"/><path d="M4 9v9a2 2 0 002 2h12a2 2 0 002-2V9M10 13v4M14 13v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+      <span class="side-dock__label" data-i18n="nav_deleted">Deleted</span>
+      <span class="side-dock__badge" id="badgeDeleted">0</span>
+    </button>
+
+    <button class="side-dock__item" data-nav="activity">
+      <span class="side-dock__icon">
+        <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="side-dock__label" data-i18n="nav_activity">Activity</span>
+    </button>
+
+    <div class="side-dock__divider"></div>
+
+    <button class="side-dock__item" data-nav="settings">
+      <span class="side-dock__icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+      <span class="side-dock__label" data-i18n="nav_settings">Settings</span>
+    </button>
+  </nav>
 
   <!-- ============= Main ============= -->
   <main class="app-main" id="appMain">
@@ -441,7 +464,7 @@
         <div class="card" style="margin-top: var(--space-3);">
           <div class="card-header"><h3 class="card-title" data-i18n="settings_about">About NexusSub</h3></div>
           <div class="card-body" style="font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.7;">
-            <p><strong>NexusSub v2.1</strong> — Independent UI/UX redesign of the V2Ray Sub Checker.</p>
+            <p><strong>NexusSub v2.2</strong> — Independent UI/UX redesign of the V2Ray Sub Checker.</p>
             <p style="margin-top: var(--space-2);">Licensed under <a href="../LICENSE" style="color: var(--accent-text);">Apache 2.0</a>. See <a href="../NOTICE" style="color: var(--accent-text);">NOTICE</a> for derivative-work attribution.</p>
             <p style="margin-top: var(--space-2);">The subscription list (1,222 links aggregated from 112 source GitHub repositories) is in <a href="../README.md" style="color: var(--accent-text);">README.md</a> with full attribution preserved.</p>
           </div>
@@ -450,42 +473,15 @@
 
     </div>
   </main>
-
-  <!-- ============= Bottom tab bar (mobile only, 5 main items) ============= -->
-  <nav class="bottom-nav" aria-label="Mobile navigation">
-    <div class="bottom-nav__inner">
-      <button class="bottom-nav__item" data-nav="overview" data-active="true">
-        <svg class="bottom-nav__item__icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2" fill="currentColor" stroke="none"/><rect x="14" y="3" width="7" height="7" rx="2" fill="currentColor" stroke="none"/><rect x="3" y="14" width="7" height="7" rx="2" fill="currentColor" stroke="none"/><rect x="14" y="14" width="7" height="7" rx="2" fill="currentColor" stroke="none"/></svg>
-        <span data-i18n="nav_overview">Overview</span>
-      </button>
-      <button class="bottom-nav__item" data-nav="subscriptions">
-        <svg class="bottom-nav__item__icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="6" cy="6" r="1" fill="currentColor"/><circle cx="6" cy="12" r="1" fill="currentColor"/><circle cx="6" cy="18" r="1" fill="currentColor"/></svg>
-        <span data-i18n="nav_subscriptions_short">Subs</span>
-        <span class="bottom-nav__item__badge" id="badgeSubsBottom">0</span>
-      </button>
-      <button class="bottom-nav__item" data-nav="servers">
-        <svg class="bottom-nav__item__icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2" fill="currentColor" stroke="none" opacity="0.9"/><rect x="3" y="14" width="18" height="6" rx="2" fill="currentColor" stroke="none" opacity="0.6"/><circle cx="7" cy="7" r="1" fill="#fff"/><circle cx="7" cy="17" r="1" fill="#fff"/></svg>
-        <span data-i18n="nav_servers_short">Servers</span>
-      </button>
-      <button class="bottom-nav__item" data-nav="dns">
-        <svg class="bottom-nav__item__icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" stroke="none" opacity="0.2"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-        <span data-i18n="nav_dns">DNS</span>
-      </button>
-      <button class="bottom-nav__item" data-nav="settings">
-        <svg class="bottom-nav__item__icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <span data-i18n="nav_settings">Settings</span>
-      </button>
-    </div>
-  </nav>
 </div>
 
-<!-- ============= Floating menu ============= -->
+<!-- Floating menu -->
 <div class="menu" id="menu" hidden></div>
 
-<!-- ============= Toast ============= -->
+<!-- Toast -->
 <div class="toast" id="toast"></div>
 
-<!-- ============= Dialog: Add ============= -->
+<!-- Dialog: Add -->
 <dialog id="dAdd">
   <h2 class="modal-title" data-i18n="add_title">Add links</h2>
   <p class="modal-body" data-i18n="add_help">One URL per line. Lines starting with # are ignored.</p>
@@ -496,7 +492,7 @@
   </div>
 </dialog>
 
-<!-- ============= Dialog: Confirm ============= -->
+<!-- Dialog: Confirm -->
 <dialog id="dConfirm" aria-labelledby="cfT" aria-describedby="cfM">
   <div id="cfI" style="margin-bottom: var(--space-3);"></div>
   <h2 class="modal-title" id="cfT"></h2>
@@ -507,7 +503,7 @@
   </div>
 </dialog>
 
-<!-- ============= Dialog: Copy fallback ============= -->
+<!-- Dialog: Copy fallback -->
 <dialog id="dCopy" aria-labelledby="cpT">
   <h2 class="modal-title" id="cpT"></h2>
   <textarea class="textarea" id="cpA" readonly dir="ltr" style="width: 100%; min-height: 8rem;"></textarea>
