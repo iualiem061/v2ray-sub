@@ -15,26 +15,41 @@ Paste a subscription link into your client and import many **VLESS, VMess, Troja
 
 > Note: This list is a compilation of other repositories. All developers' rights are preserved, and the links are fully specified with the original username in the URL.
 
-## Live demo
+---
 
-The NexusSub web checker is served via GitHub Pages at:
+## NexusSub v2.4 — Sub Checker Tool
 
-**https://iualiem061.github.io/v2ray-sub/sub-checker/**
+This repository also ships **NexusSub**, an independent single-file HTML redesign of the V2Ray Sub Checker (`sub-checker/index.html`). It is a fully client-side tool that lets you validate, filter, sort, DNS-resolve, virtualize, and export any V2Ray / Xray / sing-box / Clash subscription — directly in the browser, with no server and no telemetry.
 
-Features:
+- **Author:** aliem
+- **License:** Apache 2.0 (inherits from upstream `mehdirzfx/v2ray-sub`) — see [`NOTICE`](NOTICE) for the attribution statement.
+- **Default language:** Persian (RTL), with full English / Russian / Chinese / Arabic / French / German / Spanish / Italian / Turkish / Indonesian / Vietnamese / Hindi / Bengali / Urdu / Japanese / Korean / Thai / Dutch / Polish / Portuguese / Hebrew fallbacks.
+- **Live demo:** served via GitHub Pages at **<https://iualiem061.github.io/v2ray-sub/sub-checker/>** — or just open [`sub-checker/index.html`](sub-checker/index.html) locally. No build step, no dependencies.
 
-- Sidebar dashboard with Overview, Subscriptions, Server Explorer, DNS Tools, Deleted Links, Activity, Settings.
-- Tri-state theme switcher (Dark / Light / System) with `prefers-color-scheme` support.
-- Persian (RTL, Vazirmatn font) and English (LTR) UIs — toggle without page reload.
-- Virtualized subscription list (1,122 rows render smoothly).
-- Per-subscription detail view with hash-routing deep links.
-- Aggregated Server Explorer across all parsed configs.
-- Manual DNS lookup via Cloudflare DoH (A + AAAA records).
-- Reachability probe (HTTP `mode:'no-cors'`) — labelled honestly as "HTTP reachability", not "TCP/TLS ping".
-- All subscription-link credits to the 112 source repositories are preserved verbatim (see "Sources and Credits" below).
+### What is new in v2.4
+
+1. **Subscription Relay system** — route every subscription fetch through a public relay gateway (jsDelivr, githack, AllOrigins, CodeTabs, …) so `raw.githubusercontent.com` and other blocked hosts open from CDN edges. Run a live latency test to pick the fastest exit; direct fetch is always kept as automatic fallback.
+2. **Redesigned IP Checker view** — clean spacing, standard typography, real exit-location detection, and a clear note that explains when the relay is in use vs. your real connection.
+3. **Fixed Settings panel** — every row now has a correct label and a description that actually describes what the toggle does (language picker, navigation style, theme, notifications, relay, telemetry). No more mixed-up copy.
+4. **Removed the obsolete "Use WireGuard / SOCKS-HTTPS proxy" block** — that section was misleading; the relay system above replaces it with something that actually works in a browser context.
+5. **More servers, more locations** — the relay grid ships many gateway choices across global CDN edges so users in restricted networks have more working options, not just one or two.
+
+### Feature summary (v2.0 → v2.4 lineage)
+
+- **Fetch & parse:** VLESS, VMess, Trojan, Shadowsocks (SS/SSR), Hysteria2, TUIC, WireGuard, TUIC, Clash/Mihomo YAML, sing-box JSON, mixed subscription links.
+- **Validate & filter:** real-time protocol detection, expired/empty/duplicate config filtering, configurable ping & reachability checks.
+- **Sort & search:** by latency, protocol, name, source, or alive-status; full-text search across all parsed configs.
+- **DNS & IP:** Cloudflare DoH A/AAAA lookups, IP geo lookup, optional relay-routed fetch.
+- **Virtualize:** render thousands of config rows in a virtualized list (no jank) — 1,122 rows render smoothly.
+- **Export:** single config (vless://, vmess://, …), clipboard copy, shareable subscription URL, Clash YAML, sing-box JSON, qrcode.
+- **UX:** Floating Glass Pill Dock with horizontal spring indicator, 60+ keyframe animations, glass-morphism panels, tri-state theme switcher (Dark / Light / System) with `prefers-color-scheme`, full RTL support, mobile-first layout (works on 390 px screens), hash-routing deep links.
+- **Credits:** all subscription-link credits to the 112 source repositories are preserved verbatim (see "Sources and Credits" below).
+
+See [`docs/REDESIGN_REPORT.md`](docs/REDESIGN_REPORT.md) for the full v2.0 → v2.4 change log, [`docs/SOURCE_AUDIT_REPORT.md`](docs/SOURCE_AUDIT_REPORT.md) for the upstream attribution audit, [`docs/DEPLOY_GUIDE.md`](docs/DEPLOY_GUIDE.md) for hosting on GitHub Pages / Netlify / Cloudflare Pages / Vercel, and [`docs/SINGLE_FILE_DEPLOY.md`](docs/SINGLE_FILE_DEPLOY.md) for the single-file `index.html` deployment workflow.
 
 ## Table of Contents
 
+- [NexusSub v2.4 — Sub Checker Tool](#nexussub-v24--sub-checker-tool)
 - [Free V2Ray Subscription Links: VLESS, VMess, Trojan, Shadowsocks, Hysteria2 and Clash](#free-v2ray-subscription-links-vless-vmess-trojan-shadowsocks-hysteria2-and-clash)
   - [Table of Contents](#table-of-contents)
   - [How to Use These Subscription Links](#how-to-use-these-subscription-links)
